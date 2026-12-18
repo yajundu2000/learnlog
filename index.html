@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnlog · 把学到的东西建成一个网站</title>
+<meta name="description" content="一个学习者的静态站点：用 HTML + CSS + 原生 JS + Git + GitHub Pages 搭建而成。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-text">learnlog</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link is-active">首页</a>
+      <a href="notes.html" class="nav-link">笔记</a>
+      <a href="about.html" class="nav-link">关于</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">web 学习日志 · v1.0</p>
+      <h1 class="hero-title">把学到的东西<br>真的建成一个网站</h1>
+      <p class="hero-sub">
+        不写 README 就完事。这个站点本身就是练习：HTML 搭骨架、CSS 管样式、原生 JS 加交互、
+        Git 记录每一次改动，最后交给 GitHub Pages 变成一个可以分享的网址。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="notes.html">看我的笔记</a>
+        <a class="btn btn-ghost" href="about.html">这个站怎么搭的</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num" id="statCommits">0</span>
+          <span class="stat-label">git 提交</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="statNotes">0</span>
+          <span class="stat-label">篇笔记</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="statCheckins">0</span>
+          <span class="stat-label">天打卡</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 学习路径 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">四步，从零到上线</h2>
+      <p class="section-lead">没有构建工具，没有框架，依赖为零。学到的东西就是最终交付物。</p>
+
+      <div class="grid grid-4">
+        <article class="card">
+          <span class="step-index">01</span>
+          <h3 class="card-title">写页面</h3>
+          <p class="card-text">用语义化标签搭骨架：<code>&lt;header&gt;</code>、<code>&lt;main&gt;</code>、<code>&lt;section&gt;</code>、<code>&lt;footer&gt;</code>。</p>
+        </article>
+        <article class="card">
+          <span class="step-index">02</span>
+          <h3 class="card-title">上样式</h3>
+          <p class="card-text">CSS 自定义属性管主题，一套变量切换亮色暗色，布局交给 Grid 和 Flex。</p>
+        </article>
+        <article class="card">
+          <span class="step-index">03</span>
+          <h3 class="card-title">写交互</h3>
+          <p class="card-text">原生 JS 监听事件、操作 DOM、用 localStorage 记住用户的选择。</p>
+        </article>
+        <article class="card">
+          <span class="step-index">04</span>
+          <h3 class="card-title">传上去</h3>
+          <p class="card-text">git 提交、推送到 GitHub、开启 Pages，几分钟后拿到一个 https 网址。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新笔记 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">最新笔记</h2>
+        <a class="link-more" href="notes.html">全部笔记 →</a>
+      </div>
+      <div class="grid grid-3" id="noteGrid">
+        <article class="card card-note" data-tag="git">
+          <span class="tag">Git</span>
+          <h3 class="card-title">git 的三个区：工作区、暂存区、仓库</h3>
+          <p class="card-text">搞懂 add 和 commit 到底在搬什么，比背十遍命令有用。</p>
+          <time class="card-meta">2026-12-18</time>
+        </article>
+        <article class="card card-note" data-tag="css">
+          <span class="tag">CSS</span>
+          <h3 class="card-title">CSS 变量做主题切换的最小实现</h3>
+          <p class="card-text">改一个 data 属性，整套配色跟着变，不用写两份样式表。</p>
+          <time class="card-meta">2026-12-17</time>
+        </article>
+        <article class="card card-note" data-tag="js">
+          <span class="tag">JavaScript</span>
+          <h3 class="card-title">localStorage 做「每日打卡」</h3>
+          <p class="card-text">只存一个日期字符串，刷新页面就能算出连续打卡天数。</p>
+          <time class="card-meta">2026-12-16</time>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 打卡 -->
+  <section class="section">
+    <div class="container">
+      <div class="checkin card">
+        <div class="checkin-body">
+          <h2 class="section-title">今天学了吗？</h2>
+          <p class="card-text">点一下记录今天。这个状态存在你自己的浏览器里，不上传任何服务器。</p>
+          <div class="checkin-meta">
+            <span class="badge">连续 <strong id="streakCount">0</strong> 天</span>
+            <span class="badge badge-muted">累计 <strong id="totalCount">0</strong> 天</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="checkinBtn" type="button">打卡</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>用 HTML + CSS + 原生 JS 搭建，托管在 GitHub Pages。</p>
+    <p class="footer-meta">© 2026 learnlog · <span id="buildYear"></span></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
