@@ -16,3 +16,7 @@ node_modules/
 # Vim 交换文件
 *.swp
 *.swo
+
+# Vim 交换文件
+*.swp
+*.swo
