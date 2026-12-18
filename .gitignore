@@ -12,3 +12,7 @@ node_modules/
 .env
 .env.local
 *.key
+
+# Vim 交换文件
+*.swp
+*.swo
