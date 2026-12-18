@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于 · learnlog</title>
+<meta name="description" content="这个站点是怎么从零搭起来的，以及 GitHub Pages 上线的完整步骤。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-text">learnlog</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="notes.html" class="nav-link">笔记</a>
+      <a href="about.html" class="nav-link is-active">关于</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">关于</p>
+      <h1 class="page-title">这个站是怎么长出来的</h1>
+      <p class="hero-sub">一份可以照着做的完整记录：写代码、存版本、传上去、开网址。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">目录结构</h2>
+      <p class="section-lead">整个站点就是这些文件，没有隐藏目录，没有 node_modules。</p>
+      <pre class="code-block code-block-wide"><code>learnlog/
+├── index.html        首页
+├── notes.html        笔记列表
+├── about.html        关于本页
+├── css/
+│   └── style.css     全部样式与主题变量
+├── js/
+│   └── main.js       主题切换、筛选、打卡
+├── .gitignore
+└── README.md</code></pre>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Git 常用命令</h2>
+      <p class="section-lead">这个项目里真正用到的就是这些。</p>
+
+      <div class="command-list">
+        <div class="command-row">
+          <code class="cmd">git init</code>
+          <span class="cmd-desc">把当前目录变成一个仓库</span>
+        </div>
+        <div class="command-row">
+          <code class="cmd">git status</code>
+          <span class="cmd-desc">看现在有哪些改动、哪些已经进了暂存区</span>
+        </div>
+        <div class="command-row">
+          <code class="cmd">git add .</code>
+          <span class="cmd-desc">把所有改动放进暂存区</span>
+        </div>
+        <div class="command-row">
+          <code class="cmd">git commit -m "说明"</code>
+          <span class="cmd-desc">把暂存区的内容存成一个版本</span>
+        </div>
+        <div class="command-row">
+          <code class="cmd">git log --oneline</code>
+          <span class="cmd-desc">一行一条地看历史版本</span>
+        </div>
+        <div class="command-row">
+          <code class="cmd">git branch -M main</code>
+          <span class="cmd-desc">把当前分支改名成 main</span>
+        </div>
+        <div class="command-row">
+          <code class="cmd">git remote add origin &lt;仓库地址&gt;</code>
+          <span class="cmd-desc">告诉本地仓库，远端在哪</span>
+        </div>
+        <div class="command-row">
+          <code class="cmd">git push -u origin main</code>
+          <span class="cmd-desc">把本地内容传到 GitHub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">上线到 GitHub Pages</h2>
+      <p class="section-lead">Pages 会自动构建并发布，不需要任何配置文件。</p>
+
+      <ol class="steps">
+        <li>
+          <h3>在 GitHub 新建仓库</h3>
+          <p>仓库名随便取，比如 <code>learnlog</code>。勾选 "Add a README file"，或者留空都行。</p>
+        </li>
+        <li>
+          <h3>选择部署来源</h3>
+          <p>进到仓库的 <code>Settings</code> → 左侧 <code>Pages</code>，在 <em>Build and deployment</em> 里
+             Source 选 <code>Deploy from a branch</code>，Branch 选 <code>main</code>，目录选 <code>/ (root)</code>，保存。</p>
+        </li>
+        <li>
+          <h3>等 1–2 分钟</h3>
+          <p>页面顶部出现绿色的 "Your site is live at"，旁边就是你的网址。</p>
+        </li>
+        <li>
+          <h3>记住这个网址</h3>
+          <p>格式是 <code>https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/</code>。之后每次 push 新内容，站点几秒内自动更新。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">改点东西试试</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="card-title">改标题</h3>
+          <p class="card-text">编辑 <code>index.html</code> 里的 <code>&lt;h1&gt;</code>，保存后刷新页面看变化。</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">改颜色</h3>
+          <p class="card-text">打开 <code>css/style.css</code>，找到 <code>:root</code> 里的 <code>--accent</code>，换个值。</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">加一页</h3>
+          <p class="card-text">复制一份 HTML 改改，然后在 <code>&lt;nav&gt;</code> 里加一个链接。</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">存一版</h3>
+          <p class="card-text">改完执行 <code>git add .</code> 和 <code>git commit</code>，历史里就有你的痕迹了。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>用 HTML + CSS + 原生 JS 搭建，托管在 GitHub Pages。</p>
+    <p class="footer-meta">© 2026 learnlog · <span id="buildYear"></span></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

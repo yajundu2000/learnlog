@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>笔记 · learnlog</title>
+<meta name="description" content="HTML / CSS / JavaScript / Git 的学习笔记。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span class="brand-text">learnlog</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="notes.html" class="nav-link is-active">笔记</a>
+      <a href="about.html" class="nav-link">关于</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">笔记</p>
+      <h1 class="page-title">踩过的坑，写下来</h1>
+      <p class="hero-sub">按标签筛选。内容会随着学习持续补充。</p>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="按标签筛选">
+        <button class="chip is-active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="git" type="button">Git</button>
+        <button class="chip" data-filter="css" type="button">CSS</button>
+        <button class="chip" data-filter="js" type="button">JavaScript</button>
+        <button class="chip" data-filter="html" type="button">HTML</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" id="noteList">
+        <article class="card card-note" data-tag="git">
+          <span class="tag">Git</span>
+          <h2 class="card-title">git 的三个区：工作区、暂存区、仓库</h2>
+          <p class="card-text">
+            <code>git add</code> 把改动从工作区搬到暂存区，<code>git commit</code> 把暂存区的快照写进仓库。
+            暂存区的作用是「只提交我想要的部分」——改了一个文件的三处，可以只 add 其中一处。
+          </p>
+          <p class="card-text">
+            最常见的困惑是「我明明改了，为什么 commit 说没东西可提交」：因为改动还在工作区，忘了 add。
+          </p>
+          <time class="card-meta">2026-12-18</time>
+        </article>
+
+        <article class="card card-note" data-tag="css">
+          <span class="tag">CSS</span>
+          <h2 class="card-title">CSS 变量做主题切换的最小实现</h2>
+          <p class="card-text">
+            把颜色全部收进 <code>:root</code> 里的自定义属性，暗色主题用
+            <code>[data-theme="light"]</code> 覆盖同一批变量名。切换时只改 html 上的一个属性。
+          </p>
+          <pre class="code-block"><code>:root {
+  --bg: #0b1020;
+  --text: #e6ecf7;
+}
+[data-theme="light"] {
+  --bg: #ffffff;
+  --text: #16202e;
+}</code></pre>
+          <time class="card-meta">2026-12-17</time>
+        </article>
+
+        <article class="card card-note" data-tag="js">
+          <span class="tag">JavaScript</span>
+          <h2 class="card-title">localStorage 做「每日打卡」</h2>
+          <p class="card-text">
+            存一个 <code>YYYY-MM-DD</code> 字符串到 localStorage。计算连续天数时，
+            把两个日期都转成 Date 对象再除以一天的毫秒数取差值。
+          </p>
+          <pre class="code-block"><code>const days = Math.round(
+  (today - yesterday) / 86400000
+);</code></pre>
+          <p class="card-text">注意 localStorage 只能存字符串，读出来要自己 JSON.parse。</p>
+          <time class="card-meta">2026-12-16</time>
+        </article>
+
+        <article class="card card-note" data-tag="html">
+          <span class="tag">HTML</span>
+          <h2 class="card-title">语义化标签不是花架子</h2>
+          <p class="card-text">
+            <code>&lt;nav&gt;</code>、<code>&lt;article&gt;</code>、<code>&lt;time&gt;</code> 这些标签不只是好看。
+            浏览器读屏、无障碍工具、搜索引擎爬虫都靠它们理解页面结构。
+          </p>
+          <p class="card-text">判断标准很简单：如果去掉 CSS 后页面结构和阅读顺序仍然说得通，标签就用对了。</p>
+          <time class="card-meta">2026-12-15</time>
+        </article>
+
+        <article class="card card-note" data-tag="git">
+          <span class="tag">Git</span>
+          <h2 class="card-title">.gitignore 该写什么</h2>
+          <p class="card-text">
+            纯静态站点几乎不需要忽略什么，因为没有依赖目录。真正要忽略的是：
+            <code>.DS_Store</code>、编辑器目录 <code>.vscode/</code>、以及任何本地密钥文件。
+          </p>
+          <p class="card-text">已经提交过的文件，事后加进 .gitignore 不会生效——需要 <code>git rm --cached</code>。</p>
+          <time class="card-meta">2026-12-14</time>
+        </article>
+
+        <article class="card card-note" data-tag="css">
+          <span class="tag">CSS</span>
+          <h2 class="card-title">Grid 和 Flex 怎么分工</h2>
+          <p class="card-text">
+            Grid 管二维：几行几列、列宽怎么分。Flex 管一维：一行里的元素怎么对齐、怎么分配剩余空间。
+            卡片列表用 Grid，导航栏用 Flex，是最省事的分工。
+          </p>
+          <time class="card-meta">2026-12-13</time>
+        </article>
+      </div>
+
+      <p class="empty-state" id="emptyState" hidden>这个标签下还没有笔记。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>用 HTML + CSS + 原生 JS 搭建，托管在 GitHub Pages。</p>
+    <p class="footer-meta">© 2026 learnlog · <span id="buildYear"></span></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
