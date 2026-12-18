@@ -8,7 +8,6 @@
 
   var STORE_THEME = 'learnlog.theme';
   var STORE_CHECKINS = 'learnlog.checkins';
-  var STORE_COMMITS = 'learnlog.commits';
 
   /* ---------- 主题切换 ---------- */
   function applyTheme(theme) {
@@ -164,13 +163,6 @@
   var notes = document.querySelectorAll('[data-tag]').length;
   var notesEl = document.getElementById('statNotes');
   if (notesEl) animateNumber(notesEl, notes);
-
-  var commitsEl = document.getElementById('statCommits');
-  if (commitsEl) {
-    var commits = 0;
-    try { commits = parseInt(localStorage.getItem(STORE_COMMITS), 10) || 0; } catch (e) { /* noop */ }
-    animateNumber(commitsEl, commits);
-  }
 
   var checkinsEl = document.getElementById('statCheckins');
   if (checkinsEl) animateNumber(checkinsEl, readCheckins().length);
