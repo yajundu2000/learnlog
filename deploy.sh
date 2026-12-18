@@ -1,62 +1,53 @@
 #!/usr/bin/env bash
 # ============================================
-# 一键推送到 GitHub 并开启 GitHub Pages
+# 部署到 GitHub Pages
 # 用法：bash deploy.sh
-# 前提：已完成 gh auth login
+#
+# 已知约束（2026-12 实测）：
+#   若环境里装了 GitHub App 连接器，gh auth login 走的是 App 授权通道，
+#   拿到的是 ghu_ token。这类 token：
+#     - 能读/推已授权的仓库 ✅
+#     - 不能创建新仓库 ❌ (Resource not accessible by integration)
+#     - 不能创建 Pages 站点 ❌ (同上)
+#   因此本脚本假设仓库已在 GitHub 网页端建好。
 # ============================================
-set -euo pipefail
+set -uo pipefail
 
-REPO_NAME="learnlog"
+REPO_NAME="${REPO_NAME:-learnlog}"
 SITE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
 cd "$SITE_DIR"
 
-echo "==> 检查 GitHub 登录状态"
-if ! gh auth status >/dev/null 2>&1; then
-  echo "✗ 尚未登录 GitHub。请先执行： gh auth login"
-  exit 1
-fi
-echo "✓ 已登录： $(gh api user --jq .login)"
+GH_BIN="$HOME/.local/bin/gh"
+command -v gh >/dev/null 2>&1 || GH_BIN="$HOME/.local/bin/gh"
+
+echo "==> 当前 git 状态"
+git status --short --branch
+git log --oneline -3
 
 echo ""
-echo "==> 创建远程仓库（已存在则跳过）"
-if gh repo view "$REPO_NAME" >/dev/null 2>&1; then
-  echo "• 仓库 $REPO_NAME 已存在，直接使用"
-else
-  gh repo create "$REPO_NAME" --public --source=. --remote=origin --push
-  echo "✓ 仓库已创建并完成首次推送"
-fi
-
-echo ""
-echo "==> 确保远端指向正确"
-git remote remove origin 2>/dev/null || true
-git remote add origin "https://github.com/$(gh api user --jq .login)/$REPO_NAME.git"
-git branch -M main
+echo "==> 推送"
 git push -u origin main
-echo "✓ 推送完成"
 
 echo ""
-echo "==> 开启 GitHub Pages"
-# 通过 API 设置 Pages 源为 main 分支根目录
-gh api --method POST "repos/$(gh api user --jq .login)/$REPO_NAME/pages" \
-  -f source[branch]=main \
-  -f source[path]=/ \
-  2>/dev/null || echo "• Pages 可能已配置，跳过"
+echo "==> 检查 Pages 状态"
+PAGES_URL="https://${GITHUB_USER:-$(git config user.name)}.github.io/${REPO_NAME}/"
 
-echo ""
-echo "==> 等待构建完成"
-for i in $(seq 1 12); do
-  sleep 5
-  STATUS=$(gh api "repos/$(gh api user --jq .login)/$REPO_NAME/pages" --jq '.status' 2>/dev/null || echo "unknown")
-  echo "  [$i] 状态: $STATUS"
+if command -v "$GH_BIN" >/dev/null 2>&1 && "$GH_BIN" auth status >/dev/null 2>&1; then
+  STATUS=$("$GH_BIN" api "repos/$(git remote get-url origin | sed 's|.*github.com[:/]||; s|\.git$||')/pages" --jq '.status' 2>/dev/null || echo "未启用")
+  echo "  Pages 状态: ${STATUS}"
   if [ "$STATUS" = "built" ]; then
-    URL=$(gh api "repos/$(gh api user --jq .login)/$REPO_NAME/pages" --jq '.html_url')
-    echo ""
-    echo "🎉 站点已上线： $URL"
-    exit 0
+    echo "🎉 站点地址: ${PAGES_URL}"
   fi
-done
+else
+  echo "  gh 未登录，跳过状态检查"
+fi
 
 echo ""
-echo "构建仍在进行，稍后手动查看："
-echo "  gh api repos/$(gh api user --jq .login)/$REPO_NAME/pages --jq '.html_url'"
+echo "==> 如果 Pages 未启用，请在浏览器完成最后一步："
+echo "  1. 打开 https://github.com/$(git remote get-url origin | sed 's|.*github.com[:/]||; s|\.git$||')/settings/pages"
+echo "  2. Source 选 'GitHub Actions'"
+echo "  3. 等待构建完成，网址为 ${PAGES_URL}"
+echo ""
+echo "  （本仓库已包含 .github/workflows/deploy.yml，"
+echo "    在 Settings → Pages 把 Source 设为 GitHub Actions 后，"
+echo "    之后每次 git push 都会自动重新部署。）"
